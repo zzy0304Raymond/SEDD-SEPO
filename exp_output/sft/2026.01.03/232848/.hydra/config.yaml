@@ -1,0 +1,54 @@
+pretrained_path: pretrained/sedd-medium
+ngpus: 1
+tokens: 50257
+training:
+  sft_mode: true
+  batch_size: 16
+  accum: 4
+  n_iters: 6000
+  snapshot_freq: 1500
+  log_freq: 20
+  eval_freq: 200
+  snapshot_freq_for_preemption: 500
+  weight: standard
+  snapshot_sampling: true
+  ema: 0.9999
+data:
+  train: data/sft_train.json
+  valid: data/sft_valid.json
+  cache_dir: data
+graph:
+  type: absorb
+  file: data
+  report_all: false
+noise:
+  type: loglinear
+  sigma_min: 0.0001
+  sigma_max: 20
+sampling:
+  predictor: euler
+  steps: 64
+  noise_removal: true
+eval:
+  batch_size: 16
+  perplexity: false
+  perplexity_batch_size: 16
+optim:
+  weight_decay: 0.01
+  optimizer: AdamW
+  lr: 2.0e-05
+  beta1: 0.9
+  beta2: 0.999
+  eps: 1.0e-08
+  warmup: 300
+  grad_clip: 1.0
+model:
+  name: medium
+  type: ddit
+  hidden_size: 1024
+  cond_dim: 128
+  length: 1024
+  n_blocks: 24
+  n_heads: 16
+  scale_by_sigma: true
+  dropout: 0.1

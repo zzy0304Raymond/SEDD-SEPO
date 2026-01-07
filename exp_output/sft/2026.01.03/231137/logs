@@ -1,0 +1,127 @@
+2026-01-03 23:11:41,245 - /root/autodl-tmp/exp_output/sft/2026.01.03/231137
+2026-01-03 23:11:41,245 - {'pretrained_path': 'pretrained/sedd-medium', 'ngpus': 1, 'tokens': 50257, 'training': {'sft_mode': True, 'batch_size': 16, 'accum': 4, 'n_iters': 6000, 'snapshot_freq': 1500, 'log_freq': 20, 'eval_freq': 200, 'snapshot_freq_for_preemption': 500, 'weight': 'standard', 'snapshot_sampling': True, 'ema': 0.9999}, 'data': {'train': 'data/sft_train.json', 'valid': 'data/sft_valid.json', 'cache_dir': 'data'}, 'graph': {'type': 'absorb', 'file': 'data', 'report_all': False}, 'noise': {'type': 'loglinear', 'sigma_min': 0.0001, 'sigma_max': 20}, 'sampling': {'predictor': 'euler', 'steps': 64, 'noise_removal': True}, 'eval': {'batch_size': 16, 'perplexity': False, 'perplexity_batch_size': 16}, 'optim': {'weight_decay': 0.01, 'optimizer': 'AdamW', 'lr': 2e-05, 'beta1': 0.9, 'beta2': 0.999, 'eps': 1e-08, 'warmup': 300, 'grad_clip': 1.0}, 'model': {'name': 'medium', 'type': 'ddit', 'hidden_size': 1024, 'cond_dim': 128, 'length': 1024, 'n_blocks': 24, 'n_heads': 16, 'scale_by_sigma': True, 'dropout': 0.1}, 'work_dir': '/root/autodl-tmp/exp_output/sft/2026.01.03/231137', 'wandb_name': '231137'}
+2026-01-03 23:11:41,246 - Found 1 CUDA devices.
+2026-01-03 23:11:41,246 - NVIDIA GeForce RTX 4090 	 Memory: 23.53GB
+2026-01-03 23:11:41,246 - Found 128 total number of CPUs.
+2026-01-03 23:11:45,176 - Number of parameters in the model: 424477010
+2026-01-03 23:11:45,183 - DistributedDataParallel(
+  (module): SEDD(
+    (vocab_embed): EmbeddingLayer()
+    (sigma_map): TimestepEmbedder(
+      (mlp): Sequential(
+        (0): Linear(in_features=256, out_features=128, bias=True)
+        (1): SiLU()
+        (2): Linear(in_features=128, out_features=128, bias=True)
+      )
+    )
+    (rotary_emb): Rotary()
+    (blocks): ModuleList(
+      (0-23): 24 x DDiTBlock(
+        (norm1): LayerNorm()
+        (attn_qkv): Linear(in_features=1024, out_features=3072, bias=False)
+        (attn_out): Linear(in_features=1024, out_features=1024, bias=False)
+        (dropout1): Dropout(p=0.1, inplace=False)
+        (norm2): LayerNorm()
+        (mlp): Sequential(
+          (0): Linear(in_features=1024, out_features=4096, bias=True)
+          (1): GELU(approximate='tanh')
+          (2): Linear(in_features=4096, out_features=1024, bias=True)
+        )
+        (dropout2): Dropout(p=0.1, inplace=False)
+        (adaLN_modulation): Linear(in_features=128, out_features=6144, bias=True)
+      )
+    )
+    (output_layer): DDitFinalLayer(
+      (norm_final): LayerNorm()
+      (linear): Linear(in_features=1024, out_features=50258, bias=True)
+      (adaLN_modulation): Linear(in_features=128, out_features=2048, bias=True)
+    )
+  )
+)
+2026-01-03 23:11:45,184 - EMA: <model.ema.ExponentialMovingAverage object at 0x7fcb40f79850>
+2026-01-03 23:11:45,187 - Optimizer: AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 2e-05
+    maximize: False
+    weight_decay: 0.01
+)
+2026-01-03 23:11:45,187 - Scaler: <torch.cuda.amp.grad_scaler.GradScaler object at 0x7fcb40fc3500>
+2026-01-03 23:11:45,187 - Loading pretrained weights from: pretrained/sedd-medium/pytorch_model.bin
+2026-01-03 23:11:46,106 - ✓ Pretrained weights loaded successfully!
+2026-01-03 23:11:46,106 - No checkpoint found at /root/autodl-tmp/exp_output/sft/2026.01.03/231137/checkpoints-meta/checkpoint.pth. Returned the same state as input
+2026-01-03 23:11:46,106 - ==================================================
+2026-01-03 23:11:46,106 - SFT MODE ENABLED
+2026-01-03 23:11:46,106 - ==================================================
+2026-01-03 23:11:51,270 - Starting training loop at step 0.
+2026-01-03 23:11:56,135 - step: 0, training_loss: 4.10054e+00
+2026-01-03 23:12:04,325 - 
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 629, in save
+    _save(obj, opened_zipfile, pickle_module, pickle_protocol, _disable_byteorder_record)
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 863, in _save
+    zip_file.write_record(name, storage.data_ptr(), num_bytes)
+RuntimeError: [enforce fail at inline_container.cc:764] . PytorchStreamWriter failed writing file data/650: file write failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 68, in _wrap
+    fn(i, *args)
+  File "/root/autodl-tmp/Score-Entropy-Discrete-Diffusion/run_train.py", line 45, in run_multiprocess
+    _run(rank, world_size, cfg)
+  File "/root/autodl-tmp/Score-Entropy-Discrete-Diffusion/run_train.py", line 225, in _run
+    utils.save_checkpoint(checkpoint_meta_dir, state)
+  File "/root/autodl-tmp/Score-Entropy-Discrete-Diffusion/utils.py", line 70, in save_checkpoint
+    torch.save(saved_state, ckpt_dir)
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 628, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 476, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:595] . unexpected pos 4264074304 vs 4264074192
+Traceback (most recent call last):
+  File "/root/autodl-tmp/Score-Entropy-Discrete-Diffusion/train.py", line 45, in main
+    mp.spawn(run_train.run_multiprocess, args=(ngpus, cfg, port), nprocs=ngpus, join=True)
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 241, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 197, in start_processes
+    while not context.join():
+              ^^^^^^^^^^^^^^
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 158, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 0 terminated with the following error:
+Traceback (most recent call last):
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 629, in save
+    _save(obj, opened_zipfile, pickle_module, pickle_protocol, _disable_byteorder_record)
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 863, in _save
+    zip_file.write_record(name, storage.data_ptr(), num_bytes)
+RuntimeError: [enforce fail at inline_container.cc:764] . PytorchStreamWriter failed writing file data/650: file write failed
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/multiprocessing/spawn.py", line 68, in _wrap
+    fn(i, *args)
+  File "/root/autodl-tmp/Score-Entropy-Discrete-Diffusion/run_train.py", line 45, in run_multiprocess
+    _run(rank, world_size, cfg)
+  File "/root/autodl-tmp/Score-Entropy-Discrete-Diffusion/run_train.py", line 225, in _run
+    utils.save_checkpoint(checkpoint_meta_dir, state)
+  File "/root/autodl-tmp/Score-Entropy-Discrete-Diffusion/utils.py", line 70, in save_checkpoint
+    torch.save(saved_state, ckpt_dir)
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 628, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/root/miniconda3/lib/python3.12/site-packages/torch/serialization.py", line 476, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:595] . unexpected pos 4264074304 vs 4264074192
+

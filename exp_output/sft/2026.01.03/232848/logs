@@ -1,0 +1,398 @@
+2026-01-03 23:28:52,515 - /root/autodl-tmp/exp_output/sft/2026.01.03/232848
+2026-01-03 23:28:52,515 - {'pretrained_path': 'pretrained/sedd-medium', 'ngpus': 1, 'tokens': 50257, 'training': {'sft_mode': True, 'batch_size': 16, 'accum': 4, 'n_iters': 6000, 'snapshot_freq': 1500, 'log_freq': 20, 'eval_freq': 200, 'snapshot_freq_for_preemption': 500, 'weight': 'standard', 'snapshot_sampling': True, 'ema': 0.9999}, 'data': {'train': 'data/sft_train.json', 'valid': 'data/sft_valid.json', 'cache_dir': 'data'}, 'graph': {'type': 'absorb', 'file': 'data', 'report_all': False}, 'noise': {'type': 'loglinear', 'sigma_min': 0.0001, 'sigma_max': 20}, 'sampling': {'predictor': 'euler', 'steps': 64, 'noise_removal': True}, 'eval': {'batch_size': 16, 'perplexity': False, 'perplexity_batch_size': 16}, 'optim': {'weight_decay': 0.01, 'optimizer': 'AdamW', 'lr': 2e-05, 'beta1': 0.9, 'beta2': 0.999, 'eps': 1e-08, 'warmup': 300, 'grad_clip': 1.0}, 'model': {'name': 'medium', 'type': 'ddit', 'hidden_size': 1024, 'cond_dim': 128, 'length': 1024, 'n_blocks': 24, 'n_heads': 16, 'scale_by_sigma': True, 'dropout': 0.1}, 'work_dir': '/root/autodl-tmp/exp_output/sft/2026.01.03/232848', 'wandb_name': '232848'}
+2026-01-03 23:28:52,516 - Found 1 CUDA devices.
+2026-01-03 23:28:52,516 - NVIDIA GeForce RTX 4090 	 Memory: 23.53GB
+2026-01-03 23:28:52,516 - Found 128 total number of CPUs.
+2026-01-03 23:28:56,421 - Number of parameters in the model: 424477010
+2026-01-03 23:28:56,429 - DistributedDataParallel(
+  (module): SEDD(
+    (vocab_embed): EmbeddingLayer()
+    (sigma_map): TimestepEmbedder(
+      (mlp): Sequential(
+        (0): Linear(in_features=256, out_features=128, bias=True)
+        (1): SiLU()
+        (2): Linear(in_features=128, out_features=128, bias=True)
+      )
+    )
+    (rotary_emb): Rotary()
+    (blocks): ModuleList(
+      (0-23): 24 x DDiTBlock(
+        (norm1): LayerNorm()
+        (attn_qkv): Linear(in_features=1024, out_features=3072, bias=False)
+        (attn_out): Linear(in_features=1024, out_features=1024, bias=False)
+        (dropout1): Dropout(p=0.1, inplace=False)
+        (norm2): LayerNorm()
+        (mlp): Sequential(
+          (0): Linear(in_features=1024, out_features=4096, bias=True)
+          (1): GELU(approximate='tanh')
+          (2): Linear(in_features=4096, out_features=1024, bias=True)
+        )
+        (dropout2): Dropout(p=0.1, inplace=False)
+        (adaLN_modulation): Linear(in_features=128, out_features=6144, bias=True)
+      )
+    )
+    (output_layer): DDitFinalLayer(
+      (norm_final): LayerNorm()
+      (linear): Linear(in_features=1024, out_features=50258, bias=True)
+      (adaLN_modulation): Linear(in_features=128, out_features=2048, bias=True)
+    )
+  )
+)
+2026-01-03 23:28:56,430 - EMA: <model.ema.ExponentialMovingAverage object at 0x7f06ca6e6f90>
+2026-01-03 23:28:56,433 - Optimizer: AdamW (
+Parameter Group 0
+    amsgrad: False
+    betas: (0.9, 0.999)
+    capturable: False
+    differentiable: False
+    eps: 1e-08
+    foreach: None
+    fused: None
+    lr: 2e-05
+    maximize: False
+    weight_decay: 0.01
+)
+2026-01-03 23:28:56,433 - Scaler: <torch.cuda.amp.grad_scaler.GradScaler object at 0x7f06ca3a72c0>
+2026-01-03 23:28:56,433 - Loading pretrained weights from: pretrained/sedd-medium/pytorch_model.bin
+2026-01-03 23:28:57,362 - ✓ Pretrained weights loaded successfully!
+2026-01-03 23:28:57,362 - No checkpoint found at /root/autodl-tmp/exp_output/sft/2026.01.03/232848/checkpoints-meta/checkpoint.pth. Returned the same state as input
+2026-01-03 23:28:57,362 - ==================================================
+2026-01-03 23:28:57,362 - SFT MODE ENABLED
+2026-01-03 23:28:57,362 - ==================================================
+2026-01-03 23:29:01,077 - Starting training loop at step 0.
+2026-01-03 23:29:05,723 - step: 0, training_loss: 3.87254e+00
+2026-01-03 23:29:16,039 - step: 0, evaluation_loss: 1.10620e+01
+2026-01-03 23:29:28,913 - step: 20, training_loss: 4.38460e+00
+2026-01-03 23:29:41,812 - step: 40, training_loss: 3.73645e+00
+2026-01-03 23:29:54,792 - step: 60, training_loss: 3.51821e+00
+2026-01-03 23:30:07,694 - step: 80, training_loss: 2.72326e+00
+2026-01-03 23:30:20,453 - step: 100, training_loss: 3.50801e+00
+2026-01-03 23:30:33,364 - step: 120, training_loss: 2.96041e+00
+2026-01-03 23:30:46,232 - step: 140, training_loss: 3.20155e+00
+2026-01-03 23:30:59,234 - step: 160, training_loss: 2.53508e+00
+2026-01-03 23:31:12,208 - step: 180, training_loss: 3.02018e+00
+2026-01-03 23:31:25,142 - step: 200, training_loss: 2.67350e+00
+2026-01-03 23:31:25,198 - step: 200, evaluation_loss: 5.75299e+00
+2026-01-03 23:31:38,134 - step: 220, training_loss: 2.80153e+00
+2026-01-03 23:31:51,026 - step: 240, training_loss: 4.09359e+00
+2026-01-03 23:32:03,993 - step: 260, training_loss: 3.57383e+00
+2026-01-03 23:32:16,843 - step: 280, training_loss: 2.60958e+00
+2026-01-03 23:32:29,784 - step: 300, training_loss: 3.29076e+00
+2026-01-03 23:32:42,732 - step: 320, training_loss: 3.37827e+00
+2026-01-03 23:32:55,667 - step: 340, training_loss: 3.10433e+00
+2026-01-03 23:33:08,609 - step: 360, training_loss: 3.15001e+00
+2026-01-03 23:33:21,527 - step: 380, training_loss: 3.46682e+00
+2026-01-03 23:33:34,435 - step: 400, training_loss: 1.61376e+00
+2026-01-03 23:33:34,490 - step: 400, evaluation_loss: 5.93155e+00
+2026-01-03 23:33:47,398 - step: 420, training_loss: 3.50555e+00
+2026-01-03 23:34:00,269 - step: 440, training_loss: 2.98603e+00
+2026-01-03 23:34:13,187 - step: 460, training_loss: 3.23708e+00
+2026-01-03 23:34:26,115 - step: 480, training_loss: 3.17540e+00
+2026-01-03 23:34:38,988 - step: 500, training_loss: 3.94226e+00
+2026-01-03 23:34:59,352 - step: 520, training_loss: 2.40906e+00
+2026-01-03 23:35:12,261 - step: 540, training_loss: 3.29256e+00
+2026-01-03 23:35:25,211 - step: 560, training_loss: 2.54126e+00
+2026-01-03 23:35:38,129 - step: 580, training_loss: 2.38626e+00
+2026-01-03 23:35:51,058 - step: 600, training_loss: 1.93494e+00
+2026-01-03 23:35:51,113 - step: 600, evaluation_loss: 2.89812e+00
+2026-01-03 23:36:04,021 - step: 620, training_loss: 2.89240e+00
+2026-01-03 23:36:17,021 - step: 640, training_loss: 3.39692e+00
+2026-01-03 23:36:30,035 - step: 660, training_loss: 2.69033e+00
+2026-01-03 23:36:43,039 - step: 680, training_loss: 3.54915e+00
+2026-01-03 23:36:55,989 - step: 700, training_loss: 2.43542e+00
+2026-01-03 23:37:08,942 - step: 720, training_loss: 2.05944e+00
+2026-01-03 23:37:21,905 - step: 740, training_loss: 2.48063e+00
+2026-01-03 23:37:34,786 - step: 760, training_loss: 1.85373e+00
+2026-01-03 23:37:47,741 - step: 780, training_loss: 2.78335e+00
+2026-01-03 23:38:00,683 - step: 800, training_loss: 2.70707e+00
+2026-01-03 23:38:00,738 - step: 800, evaluation_loss: 2.76300e+00
+2026-01-03 23:38:13,620 - step: 820, training_loss: 2.79906e+00
+2026-01-03 23:38:26,509 - step: 840, training_loss: 2.77355e+00
+2026-01-03 23:38:39,471 - step: 860, training_loss: 2.23094e+00
+2026-01-03 23:38:52,425 - step: 880, training_loss: 3.00465e+00
+2026-01-03 23:39:05,379 - step: 900, training_loss: 2.88746e+00
+2026-01-03 23:39:18,263 - step: 920, training_loss: 3.01634e+00
+2026-01-03 23:39:31,123 - step: 940, training_loss: 2.21990e+00
+2026-01-03 23:39:44,006 - step: 960, training_loss: 2.47012e+00
+2026-01-03 23:39:56,880 - step: 980, training_loss: 2.14171e+00
+2026-01-03 23:40:09,778 - step: 1000, training_loss: 2.63257e+00
+2026-01-03 23:40:17,114 - step: 1000, evaluation_loss: 1.36175e+00
+2026-01-03 23:40:30,062 - step: 1020, training_loss: 2.65532e+00
+2026-01-03 23:40:43,021 - step: 1040, training_loss: 3.37093e+00
+2026-01-03 23:40:55,961 - step: 1060, training_loss: 3.17613e+00
+2026-01-03 23:41:08,753 - step: 1080, training_loss: 1.90933e+00
+2026-01-03 23:41:21,704 - step: 1100, training_loss: 3.00969e+00
+2026-01-03 23:41:34,648 - step: 1120, training_loss: 2.98789e+00
+2026-01-03 23:41:47,646 - step: 1140, training_loss: 3.38740e+00
+2026-01-03 23:42:00,617 - step: 1160, training_loss: 3.15966e+00
+2026-01-03 23:42:13,548 - step: 1180, training_loss: 2.02524e+00
+2026-01-03 23:42:26,473 - step: 1200, training_loss: 1.96688e+00
+2026-01-03 23:42:26,528 - step: 1200, evaluation_loss: 3.29699e+00
+2026-01-03 23:42:39,431 - step: 1220, training_loss: 3.09487e+00
+2026-01-03 23:42:52,389 - step: 1240, training_loss: 1.71714e+00
+2026-01-03 23:43:05,400 - step: 1260, training_loss: 2.64508e+00
+2026-01-03 23:43:18,376 - step: 1280, training_loss: 2.69342e+00
+2026-01-03 23:43:31,336 - step: 1300, training_loss: 3.01406e+00
+2026-01-03 23:43:44,207 - step: 1320, training_loss: 2.69648e+00
+2026-01-03 23:43:57,133 - step: 1340, training_loss: 3.23519e+00
+2026-01-03 23:44:10,104 - step: 1360, training_loss: 1.49751e+00
+2026-01-03 23:44:23,084 - step: 1380, training_loss: 2.78513e+00
+2026-01-03 23:44:36,074 - step: 1400, training_loss: 2.99019e+00
+2026-01-03 23:44:36,129 - step: 1400, evaluation_loss: 2.03474e+00
+2026-01-03 23:44:48,983 - step: 1420, training_loss: 2.88214e+00
+2026-01-03 23:45:01,905 - step: 1440, training_loss: 2.94652e+00
+2026-01-03 23:45:14,857 - step: 1460, training_loss: 3.09012e+00
+2026-01-03 23:45:27,789 - step: 1480, training_loss: 2.58374e+00
+2026-01-03 23:45:40,814 - step: 1500, training_loss: 2.22919e+00
+2026-01-03 23:45:54,585 - Generating text at step: 1500
+2026-01-03 23:46:12,192 - step: 1520, training_loss: 2.34272e+00
+2026-01-03 23:46:25,123 - step: 1540, training_loss: 2.17002e+00
+2026-01-03 23:46:38,050 - step: 1560, training_loss: 3.18123e+00
+2026-01-03 23:46:50,990 - step: 1580, training_loss: 2.35175e+00
+2026-01-03 23:47:03,948 - step: 1600, training_loss: 5.99607e+00
+2026-01-03 23:47:04,004 - step: 1600, evaluation_loss: 4.00393e+00
+2026-01-03 23:47:16,984 - step: 1620, training_loss: 2.73897e+00
+2026-01-03 23:47:29,975 - step: 1640, training_loss: 3.11756e+00
+2026-01-03 23:47:43,028 - step: 1660, training_loss: 2.30243e+00
+2026-01-03 23:47:55,943 - step: 1680, training_loss: 2.54964e+00
+2026-01-03 23:48:08,817 - step: 1700, training_loss: 2.94257e+00
+2026-01-03 23:48:21,826 - step: 1720, training_loss: 1.93991e+00
+2026-01-03 23:48:34,792 - step: 1740, training_loss: 2.19975e+00
+2026-01-03 23:48:47,737 - step: 1760, training_loss: 2.84893e+00
+2026-01-03 23:49:00,701 - step: 1780, training_loss: 2.55308e+00
+2026-01-03 23:49:13,554 - step: 1800, training_loss: 3.11478e+00
+2026-01-03 23:49:13,608 - step: 1800, evaluation_loss: 2.19417e+00
+2026-01-03 23:49:26,297 - step: 1820, training_loss: 2.60441e+00
+2026-01-03 23:49:39,270 - step: 1840, training_loss: 3.35089e+00
+2026-01-03 23:49:52,255 - step: 1860, training_loss: 1.97960e+00
+2026-01-03 23:50:05,209 - step: 1880, training_loss: 3.58091e+00
+2026-01-03 23:50:18,161 - step: 1900, training_loss: 2.55325e+00
+2026-01-03 23:50:31,180 - step: 1920, training_loss: 3.07145e+00
+2026-01-03 23:50:44,226 - step: 1940, training_loss: 2.79981e+00
+2026-01-03 23:50:57,185 - step: 1960, training_loss: 3.78592e+00
+2026-01-03 23:51:10,214 - step: 1980, training_loss: 3.39682e+00
+2026-01-03 23:51:23,177 - step: 2000, training_loss: 1.62939e+00
+2026-01-03 23:51:30,683 - step: 2000, evaluation_loss: 3.93782e+00
+2026-01-03 23:51:43,643 - step: 2020, training_loss: 2.81467e+00
+2026-01-03 23:51:56,632 - step: 2040, training_loss: 2.24746e+00
+2026-01-03 23:52:09,492 - step: 2060, training_loss: 1.77291e+00
+2026-01-03 23:52:22,280 - step: 2080, training_loss: 2.92746e+00
+2026-01-03 23:52:35,135 - step: 2100, training_loss: 1.84082e+00
+2026-01-03 23:52:48,054 - step: 2120, training_loss: 2.05612e+00
+2026-01-03 23:53:01,291 - step: 2140, training_loss: 3.29771e+00
+2026-01-03 23:53:14,395 - step: 2160, training_loss: 2.88375e+00
+2026-01-03 23:53:27,309 - step: 2180, training_loss: 2.57371e+00
+2026-01-03 23:53:40,241 - step: 2200, training_loss: 3.16493e+00
+2026-01-03 23:53:40,297 - step: 2200, evaluation_loss: 4.61197e+00
+2026-01-03 23:53:53,275 - step: 2220, training_loss: 3.39552e+00
+2026-01-03 23:54:06,244 - step: 2240, training_loss: 2.19896e+00
+2026-01-03 23:54:19,292 - step: 2260, training_loss: 2.72673e+00
+2026-01-03 23:54:32,272 - step: 2280, training_loss: 2.53254e+00
+2026-01-03 23:54:45,257 - step: 2300, training_loss: 1.96522e+00
+2026-01-03 23:54:58,211 - step: 2320, training_loss: 2.79656e+00
+2026-01-03 23:55:11,175 - step: 2340, training_loss: 2.71233e+00
+2026-01-03 23:55:24,188 - step: 2360, training_loss: 3.92228e+00
+2026-01-03 23:55:37,170 - step: 2380, training_loss: 2.85461e+00
+2026-01-03 23:55:50,181 - step: 2400, training_loss: 2.81249e+00
+2026-01-03 23:55:50,237 - step: 2400, evaluation_loss: 2.76612e+00
+2026-01-03 23:56:03,237 - step: 2420, training_loss: 3.30360e+00
+2026-01-03 23:56:16,317 - step: 2440, training_loss: 2.25121e+00
+2026-01-03 23:56:29,350 - step: 2460, training_loss: 2.82294e+00
+2026-01-03 23:56:42,371 - step: 2480, training_loss: 3.43472e+00
+2026-01-03 23:56:55,323 - step: 2500, training_loss: 2.14985e+00
+2026-01-03 23:57:15,717 - step: 2520, training_loss: 2.89084e+00
+2026-01-03 23:57:28,748 - step: 2540, training_loss: 2.97440e+00
+2026-01-03 23:57:41,756 - step: 2560, training_loss: 3.25206e+00
+2026-01-03 23:57:54,720 - step: 2580, training_loss: 3.54046e+00
+2026-01-03 23:58:07,733 - step: 2600, training_loss: 2.69992e+00
+2026-01-03 23:58:07,790 - step: 2600, evaluation_loss: 5.38514e+00
+2026-01-03 23:58:20,788 - step: 2620, training_loss: 2.50898e+00
+2026-01-03 23:58:33,808 - step: 2640, training_loss: 2.21192e+00
+2026-01-03 23:58:46,805 - step: 2660, training_loss: 2.03565e+00
+2026-01-03 23:58:59,734 - step: 2680, training_loss: 3.34614e+00
+2026-01-03 23:59:12,780 - step: 2700, training_loss: 3.05244e+00
+2026-01-03 23:59:25,760 - step: 2720, training_loss: 1.45672e+00
+2026-01-03 23:59:38,803 - step: 2740, training_loss: 2.01070e+00
+2026-01-03 23:59:51,805 - step: 2760, training_loss: 2.46537e+00
+2026-01-04 00:00:04,787 - step: 2780, training_loss: 3.09344e+00
+2026-01-04 00:00:17,777 - step: 2800, training_loss: 3.40474e+00
+2026-01-04 00:00:17,831 - step: 2800, evaluation_loss: 6.08930e+00
+2026-01-04 00:00:30,746 - step: 2820, training_loss: 1.82656e+00
+2026-01-04 00:00:43,715 - step: 2840, training_loss: 1.99555e+00
+2026-01-04 00:00:56,715 - step: 2860, training_loss: 2.35760e+00
+2026-01-04 00:01:09,671 - step: 2880, training_loss: 2.39607e+00
+2026-01-04 00:01:22,657 - step: 2900, training_loss: 4.06316e+00
+2026-01-04 00:01:35,661 - step: 2920, training_loss: 2.47002e+00
+2026-01-04 00:01:48,688 - step: 2940, training_loss: 2.28136e+00
+2026-01-04 00:02:01,696 - step: 2960, training_loss: 2.93765e+00
+2026-01-04 00:02:14,641 - step: 2980, training_loss: 1.55758e+00
+2026-01-04 00:02:27,562 - step: 3000, training_loss: 2.87246e+00
+2026-01-04 00:02:35,300 - step: 3000, evaluation_loss: 2.60970e+00
+2026-01-04 00:02:42,071 - Generating text at step: 3000
+2026-01-04 00:02:59,737 - step: 3020, training_loss: 3.33499e+00
+2026-01-04 00:03:12,769 - step: 3040, training_loss: 3.09958e+00
+2026-01-04 00:03:25,717 - step: 3060, training_loss: 3.07320e+00
+2026-01-04 00:03:38,707 - step: 3080, training_loss: 2.54555e+00
+2026-01-04 00:03:56,197 - step: 3100, training_loss: 2.31527e+00
+2026-01-04 00:04:09,169 - step: 3120, training_loss: 2.26779e+00
+2026-01-04 00:04:22,077 - step: 3140, training_loss: 2.90350e+00
+2026-01-04 00:04:35,000 - step: 3160, training_loss: 2.31889e+00
+2026-01-04 00:04:47,991 - step: 3180, training_loss: 3.27967e+00
+2026-01-04 00:05:00,969 - step: 3200, training_loss: 2.41984e+00
+2026-01-04 00:05:01,023 - step: 3200, evaluation_loss: 1.32336e+00
+2026-01-04 00:05:14,017 - step: 3220, training_loss: 2.72054e+00
+2026-01-04 00:05:27,036 - step: 3240, training_loss: 2.12622e+00
+2026-01-04 00:05:39,994 - step: 3260, training_loss: 1.89283e+00
+2026-01-04 00:05:53,030 - step: 3280, training_loss: 2.39198e+00
+2026-01-04 00:06:06,018 - step: 3300, training_loss: 3.34713e+00
+2026-01-04 00:06:19,017 - step: 3320, training_loss: 3.39684e+00
+2026-01-04 00:06:31,963 - step: 3340, training_loss: 3.02037e+00
+2026-01-04 00:06:44,913 - step: 3360, training_loss: 2.42674e+00
+2026-01-04 00:06:57,906 - step: 3380, training_loss: 2.80132e+00
+2026-01-04 00:07:10,881 - step: 3400, training_loss: 3.11753e+00
+2026-01-04 00:07:10,940 - step: 3400, evaluation_loss: 2.23160e+00
+2026-01-04 00:07:24,061 - step: 3420, training_loss: 2.83118e+00
+2026-01-04 00:07:36,992 - step: 3440, training_loss: 2.15116e+00
+2026-01-04 00:07:49,915 - step: 3460, training_loss: 2.43150e+00
+2026-01-04 00:08:02,898 - step: 3480, training_loss: 1.78394e+00
+2026-01-04 00:08:15,887 - step: 3500, training_loss: 2.98018e+00
+2026-01-04 00:08:36,365 - step: 3520, training_loss: 2.48080e+00
+2026-01-04 00:08:49,350 - step: 3540, training_loss: 2.86183e+00
+2026-01-04 00:09:02,326 - step: 3560, training_loss: 1.95610e+00
+2026-01-04 00:09:15,356 - step: 3580, training_loss: 1.54853e+00
+2026-01-04 00:09:28,378 - step: 3600, training_loss: 2.24340e+00
+2026-01-04 00:09:28,434 - step: 3600, evaluation_loss: 3.84600e+00
+2026-01-04 00:09:41,414 - step: 3620, training_loss: 2.39568e+00
+2026-01-04 00:09:54,399 - step: 3640, training_loss: 2.50919e+00
+2026-01-04 00:10:07,415 - step: 3660, training_loss: 2.37836e+00
+2026-01-04 00:10:20,474 - step: 3680, training_loss: 3.02424e+00
+2026-01-04 00:10:33,519 - step: 3700, training_loss: 1.88179e+00
+2026-01-04 00:10:46,576 - step: 3720, training_loss: 2.80277e+00
+2026-01-04 00:10:59,586 - step: 3740, training_loss: 3.13144e+00
+2026-01-04 00:11:12,633 - step: 3760, training_loss: 3.56257e+00
+2026-01-04 00:11:25,701 - step: 3780, training_loss: 2.55842e+00
+2026-01-04 00:11:38,807 - step: 3800, training_loss: 2.84037e+00
+2026-01-04 00:11:38,862 - step: 3800, evaluation_loss: 3.40054e+00
+2026-01-04 00:11:51,838 - step: 3820, training_loss: 4.58146e+00
+2026-01-04 00:12:04,795 - step: 3840, training_loss: 3.38115e+00
+2026-01-04 00:12:17,724 - step: 3860, training_loss: 2.10553e+00
+2026-01-04 00:12:30,712 - step: 3880, training_loss: 2.59857e+00
+2026-01-04 00:12:43,684 - step: 3900, training_loss: 1.84971e+00
+2026-01-04 00:12:56,673 - step: 3920, training_loss: 1.53736e+00
+2026-01-04 00:13:09,626 - step: 3940, training_loss: 1.78855e+00
+2026-01-04 00:13:22,568 - step: 3960, training_loss: 2.31550e+00
+2026-01-04 00:13:35,545 - step: 3980, training_loss: 2.23331e+00
+2026-01-04 00:13:48,567 - step: 4000, training_loss: 3.02915e+00
+2026-01-04 00:13:56,057 - step: 4000, evaluation_loss: 2.24573e+00
+2026-01-04 00:14:09,069 - step: 4020, training_loss: 2.58309e+00
+2026-01-04 00:14:22,017 - step: 4040, training_loss: 2.15417e+00
+2026-01-04 00:14:35,039 - step: 4060, training_loss: 2.08094e+00
+2026-01-04 00:14:48,076 - step: 4080, training_loss: 2.02633e+00
+2026-01-04 00:15:01,073 - step: 4100, training_loss: 2.47277e+00
+2026-01-04 00:15:14,091 - step: 4120, training_loss: 2.46465e+00
+2026-01-04 00:15:27,050 - step: 4140, training_loss: 3.29291e+00
+2026-01-04 00:15:40,051 - step: 4160, training_loss: 1.78796e+00
+2026-01-04 00:15:53,019 - step: 4180, training_loss: 7.05451e-01
+2026-01-04 00:16:06,025 - step: 4200, training_loss: 2.80578e+00
+2026-01-04 00:16:06,082 - step: 4200, evaluation_loss: 2.87184e+00
+2026-01-04 00:16:18,976 - step: 4220, training_loss: 2.47415e+00
+2026-01-04 00:16:31,885 - step: 4240, training_loss: 2.00612e+00
+2026-01-04 00:16:44,955 - step: 4260, training_loss: 2.21289e+00
+2026-01-04 00:16:57,962 - step: 4280, training_loss: 1.89866e+00
+2026-01-04 00:17:11,046 - step: 4300, training_loss: 1.52377e+00
+2026-01-04 00:17:24,046 - step: 4320, training_loss: 2.10233e+00
+2026-01-04 00:17:36,965 - step: 4340, training_loss: 3.14459e+00
+2026-01-04 00:17:49,929 - step: 4360, training_loss: 1.31662e+00
+2026-01-04 00:18:02,923 - step: 4380, training_loss: 2.28578e+00
+2026-01-04 00:18:15,912 - step: 4400, training_loss: 2.55970e+00
+2026-01-04 00:18:15,967 - step: 4400, evaluation_loss: 4.92857e+00
+2026-01-04 00:18:29,057 - step: 4420, training_loss: 1.79607e+00
+2026-01-04 00:18:42,019 - step: 4440, training_loss: 2.66511e+00
+2026-01-04 00:18:55,032 - step: 4460, training_loss: 3.49229e+00
+2026-01-04 00:19:08,048 - step: 4480, training_loss: 2.05188e+00
+2026-01-04 00:19:21,032 - step: 4500, training_loss: 4.38236e+00
+2026-01-04 00:19:34,630 - Generating text at step: 4500
+2026-01-04 00:19:52,198 - step: 4520, training_loss: 3.21183e+00
+2026-01-04 00:20:05,189 - step: 4540, training_loss: 1.56971e+00
+2026-01-04 00:20:18,156 - step: 4560, training_loss: 1.81286e+00
+2026-01-04 00:20:31,123 - step: 4580, training_loss: 2.48461e+00
+2026-01-04 00:20:44,013 - step: 4600, training_loss: 2.45146e+00
+2026-01-04 00:20:44,070 - step: 4600, evaluation_loss: 3.69347e+00
+2026-01-04 00:20:57,033 - step: 4620, training_loss: 1.97905e+00
+2026-01-04 00:21:10,022 - step: 4640, training_loss: 2.43708e+00
+2026-01-04 00:21:23,002 - step: 4660, training_loss: 4.14902e+00
+2026-01-04 00:21:36,027 - step: 4680, training_loss: 2.41884e+00
+2026-01-04 00:21:48,959 - step: 4700, training_loss: 2.67429e+00
+2026-01-04 00:22:01,945 - step: 4720, training_loss: 2.30515e+00
+2026-01-04 00:22:14,923 - step: 4740, training_loss: 1.96783e+00
+2026-01-04 00:22:27,947 - step: 4760, training_loss: 2.59292e+00
+2026-01-04 00:22:40,929 - step: 4780, training_loss: 2.53102e+00
+2026-01-04 00:22:53,839 - step: 4800, training_loss: 2.15288e+00
+2026-01-04 00:22:53,893 - step: 4800, evaluation_loss: 2.07812e+00
+2026-01-04 00:23:06,887 - step: 4820, training_loss: 3.43272e+00
+2026-01-04 00:23:19,834 - step: 4840, training_loss: 1.57973e+00
+2026-01-04 00:23:32,855 - step: 4860, training_loss: 2.22254e+00
+2026-01-04 00:23:45,805 - step: 4880, training_loss: 2.75971e+00
+2026-01-04 00:23:58,727 - step: 4900, training_loss: 3.26305e+00
+2026-01-04 00:24:11,682 - step: 4920, training_loss: 2.05116e+00
+2026-01-04 00:24:24,676 - step: 4940, training_loss: 1.74589e+00
+2026-01-04 00:24:37,638 - step: 4960, training_loss: 2.26197e+00
+2026-01-04 00:24:50,594 - step: 4980, training_loss: 2.84260e+00
+2026-01-04 00:25:03,468 - step: 5000, training_loss: 2.08482e+00
+2026-01-04 00:25:10,809 - step: 5000, evaluation_loss: 3.68271e+00
+2026-01-04 00:25:23,762 - step: 5020, training_loss: 2.02216e+00
+2026-01-04 00:25:36,764 - step: 5040, training_loss: 2.65993e+00
+2026-01-04 00:25:49,840 - step: 5060, training_loss: 1.82178e+00
+2026-01-04 00:26:02,728 - step: 5080, training_loss: 3.19688e+00
+2026-01-04 00:26:15,724 - step: 5100, training_loss: 2.41148e+00
+2026-01-04 00:26:28,742 - step: 5120, training_loss: 1.83298e+00
+2026-01-04 00:26:41,705 - step: 5140, training_loss: 2.81655e+00
+2026-01-04 00:26:54,744 - step: 5160, training_loss: 2.76372e+00
+2026-01-04 00:27:07,727 - step: 5180, training_loss: 3.07738e+00
+2026-01-04 00:27:20,754 - step: 5200, training_loss: 2.05717e+00
+2026-01-04 00:27:20,810 - step: 5200, evaluation_loss: 1.39789e+00
+2026-01-04 00:27:33,804 - step: 5220, training_loss: 1.95662e+00
+2026-01-04 00:27:46,760 - step: 5240, training_loss: 2.87144e+00
+2026-01-04 00:27:59,754 - step: 5260, training_loss: 1.89915e+00
+2026-01-04 00:28:12,792 - step: 5280, training_loss: 2.26447e+00
+2026-01-04 00:28:25,754 - step: 5300, training_loss: 2.05829e+00
+2026-01-04 00:28:38,773 - step: 5320, training_loss: 2.61550e+00
+2026-01-04 00:28:51,808 - step: 5340, training_loss: 2.57464e+00
+2026-01-04 00:29:04,793 - step: 5360, training_loss: 2.57442e+00
+2026-01-04 00:29:17,968 - step: 5380, training_loss: 3.27323e+00
+2026-01-04 00:29:31,057 - step: 5400, training_loss: 1.95044e+00
+2026-01-04 00:29:31,111 - step: 5400, evaluation_loss: 1.39492e+00
+2026-01-04 00:29:44,247 - step: 5420, training_loss: 2.53496e+00
+2026-01-04 00:29:57,362 - step: 5440, training_loss: 2.86347e+00
+2026-01-04 00:30:10,479 - step: 5460, training_loss: 3.33370e+00
+2026-01-04 00:30:23,534 - step: 5480, training_loss: 2.34891e+00
+2026-01-04 00:30:36,642 - step: 5500, training_loss: 2.43529e+00
+2026-01-04 00:30:58,073 - step: 5520, training_loss: 2.55325e+00
+2026-01-04 00:31:11,173 - step: 5540, training_loss: 2.07568e+00
+2026-01-04 00:31:24,214 - step: 5560, training_loss: 3.71360e+00
+2026-01-04 00:31:37,400 - step: 5580, training_loss: 2.56740e+00
+2026-01-04 00:31:50,633 - step: 5600, training_loss: 2.60842e+00
+2026-01-04 00:31:50,690 - step: 5600, evaluation_loss: 4.88340e+00
+2026-01-04 00:32:03,870 - step: 5620, training_loss: 3.16655e+00
+2026-01-04 00:32:17,002 - step: 5640, training_loss: 2.06246e+00
+2026-01-04 00:32:30,027 - step: 5660, training_loss: 3.13727e+00
+2026-01-04 00:32:43,244 - step: 5680, training_loss: 2.95512e+00
+2026-01-04 00:32:56,359 - step: 5700, training_loss: 1.31571e+00
+2026-01-04 00:33:09,492 - step: 5720, training_loss: 3.08225e+00
+2026-01-04 00:33:22,574 - step: 5740, training_loss: 2.46083e+00
+2026-01-04 00:33:35,564 - step: 5760, training_loss: 2.18271e+00
+2026-01-04 00:33:48,615 - step: 5780, training_loss: 3.01435e+00
+2026-01-04 00:34:01,652 - step: 5800, training_loss: 2.23956e+00
+2026-01-04 00:34:01,709 - step: 5800, evaluation_loss: 1.61237e+00
+2026-01-04 00:34:14,724 - step: 5820, training_loss: 2.00484e+00
+2026-01-04 00:34:27,754 - step: 5840, training_loss: 2.68304e+00
+2026-01-04 00:34:40,978 - step: 5860, training_loss: 3.42527e+00
+2026-01-04 00:34:54,256 - step: 5880, training_loss: 4.33256e+00
+2026-01-04 00:35:07,357 - step: 5900, training_loss: 2.28810e+00
+2026-01-04 00:35:20,472 - step: 5920, training_loss: 2.13116e+00
+2026-01-04 00:35:33,573 - step: 5940, training_loss: 2.72692e+00
+2026-01-04 00:35:46,680 - step: 5960, training_loss: 2.10786e+00
+2026-01-04 00:35:59,855 - step: 5980, training_loss: 3.56807e+00
+2026-01-04 00:36:12,949 - step: 6000, training_loss: 2.89830e+00
+2026-01-04 00:36:20,481 - step: 6000, evaluation_loss: 5.56850e+00
+2026-01-04 00:36:26,942 - Generating text at step: 6000
