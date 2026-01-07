@@ -1,0 +1,140 @@
+# defaults:
+#   - _self_
+#   - model: medium
+#   - override hydra/launcher: basic
+
+# pretrained_path: "pretrained/sedd-medium"
+# ngpus: 1
+# tokens: 50257
+
+# training:
+#   sepo_mode: true
+#   algorithm: "grpo"  # "ppo" or "grpo"
+#   batch_size: 4
+#   accum: 8
+#   n_iters: 3000
+#   snapshot_freq: 1000
+#   log_freq: 10
+#   eval_freq: 100
+#   snapshot_freq_for_preemption: 500
+#   ema: 0.9999
+  
+#   # SEPO 特定参数
+#   group_size: 8          # GRPO 的 group size
+#   clip_epsilon: 0.2      # PPO/GRPO clipping
+#   kl_coef: 0.1           # KL 正则化系数
+#   num_policy_updates: 4  # 每次采样后的更新次数 (K in paper)
+
+# reward:
+#   model_path: "reward_model/gpt2_rm"  # 训练好的 reward model 路径
+  
+# sampling:
+#   predictor: euler
+#   steps: 128  # 或 1024，论文中测试了两种
+#   noise_removal: true
+#   max_new_tokens: 128    # response 最大长度
+
+# data:
+#   prompts: "data/hh_rlhf_prompts.json"  # 只需要 prompts
+#   cache_dir: data
+
+# graph:
+#   type: absorb
+#   file: data
+#   report_all: False
+
+# noise:
+#   type: loglinear
+#   sigma_min: 1e-4
+#   sigma_max: 20
+
+# sampling:
+#   predictor: euler
+#   steps: 128
+#   noise_removal: True
+
+# eval:
+#   batch_size: 8
+#   perplexity: false  # 先关闭
+#   perplexity_batch_size: 8
+
+# optim:
+#   weight_decay: 0
+#   optimizer: AdamW
+#   lr: 5e-5  # ⭐ SFT用更小的学习率
+#   beta1: 0.9
+#   beta2: 0.999
+#   eps: 1e-8
+#   warmup: 200
+#   grad_clip: 1.
+
+# hydra:
+#   run:
+#     dir: /root/autodl-tmp/exp_output/sft/${now:%Y.%m.%d}/${now:%H%M%S}
+#   sweep:
+#     dir: exp/sft/${now:%Y.%m.%d}/${now:%H%M%S}
+#     subdir: ${hydra.job.num}
+defaults:
+  - _self_
+  - model: medium
+  - override hydra/launcher: basic
+
+pretrained_path: "pretrained/sedd-medium"
+ngpus: 1
+tokens: 50257
+
+training:
+  sepo_mode: true
+  algorithm: "grpo"
+  batch_size: 1           # 减小
+  accum: 4
+  n_iters: 100
+  num_policy_updates: 4
+  snapshot_freq: 20
+  log_freq: 1
+  eval_freq: 10
+  ema: 0.9999
+  
+  group_size: 4           # 减小
+  clip_epsilon: 0.2
+  kl_coef: 0.1
+
+reward:
+  model_path: "gpt2"
+
+sampling:
+  predictor: euler
+  steps: 64               # 减小
+  noise_removal: true
+  max_new_tokens: 64      # 减小
+
+data:
+  prompts: "data/prompts.json"
+  cache_dir: data
+
+model:
+  length: 512             # 减小！重要
+
+graph:
+  type: absorb
+  file: data
+  report_all: false
+
+noise:
+  type: loglinear
+  sigma_min: 1e-4
+  sigma_max: 20
+
+optim:
+  weight_decay: 0.01
+  optimizer: AdamW
+  lr: 1e-5
+  beta1: 0.9
+  beta2: 0.999
+  eps: 1e-8
+  warmup: 50
+  grad_clip: 1.0
+
+hydra:
+  run:
+    dir: /root/autodl-tmp/exp_output/sepo/${now:%Y.%m.%d}/${now:%H%M%S}

@@ -1,0 +1,126 @@
+# defaults:
+#   - _self_
+#   - model: medium    # 改成 medium！
+#   - override hydra/launcher: basic
+
+# pretrained_path: "pretrained/sedd-medium"  # 添加这行
+# ngpus: 1  # 先用1个GPU测试
+# tokens: 50257
+
+
+# training:
+#   sft_mode: true  # ⭐ 启用SFT模式
+#   batch_size: 8   # 减小batch size
+#   accum: 4
+#   n_iters: 5000   # SFT不需要太多步
+#   snapshot_freq: 2500
+#   log_freq: 50
+#   eval_freq: 1000
+#   snapshot_freq_for_preemption: 1000
+#   weight: standard
+#   snapshot_sampling: false  # 先关闭采样，简化测试
+#   ema: 0.9999
+
+# data:
+#   train: "data/sft_train.json"  # ⭐ SFT数据路径
+#   valid: "data/sft_valid.json"  # ⭐ SFT验证数据路径
+#   cache_dir: data
+
+# graph:
+#   type: absorb
+#   file: data
+#   report_all: False
+
+# noise:
+#   type: loglinear
+#   sigma_min: 1e-4
+#   sigma_max: 20
+
+# sampling:
+#   predictor: euler
+#   steps: 128
+#   noise_removal: True
+
+# eval:
+#   batch_size: 8
+#   perplexity: false  # 先关闭
+#   perplexity_batch_size: 8
+
+# optim:
+#   weight_decay: 0
+#   optimizer: AdamW
+#   lr: 5e-5  # ⭐ SFT用更小的学习率
+#   beta1: 0.9
+#   beta2: 0.999
+#   eps: 1e-8
+#   warmup: 200
+#   grad_clip: 1.
+
+# hydra:
+#   run:
+#     dir: /root/autodl-tmp/exp_output/sft/${now:%Y.%m.%d}/${now:%H%M%S}
+#   sweep:
+#     dir: exp/sft/${now:%Y.%m.%d}/${now:%H%M%S}
+#     subdir: ${hydra.job.num}
+
+
+defaults:
+  - _self_
+  - model: medium
+  - override hydra/launcher: basic
+
+pretrained_path: "pretrained/sedd-medium"
+ngpus: 1
+tokens: 50257
+
+training:
+  sft_mode: true
+  batch_size: 16       
+  accum: 4              # ✅ 减少累积步数
+  n_iters: 6000         # ✅ 减少总步数（防止过拟合）
+  snapshot_freq: 1500   # ✅ 更频繁保存
+  log_freq: 20
+  eval_freq: 200        # ✅ 更频繁评估
+  snapshot_freq_for_preemption: 500
+  weight: standard
+  snapshot_sampling: true   # ✅ 启用采样监控
+  ema: 0.9999
+
+data:
+  train: "data/sft_train.json"
+  valid: "data/sft_valid.json"
+  cache_dir: data
+
+graph:
+  type: absorb
+  file: data
+  report_all: False
+
+noise:
+  type: loglinear
+  sigma_min: 1e-4
+  sigma_max: 20
+
+sampling:
+  predictor: euler
+  steps: 64             # ✅ 减少采样步数（加快验证）
+  noise_removal: True
+
+eval:
+  batch_size: 16
+  perplexity: false
+  perplexity_batch_size: 16
+
+optim:
+  weight_decay: 0.01    # ✅ 增加L2正则化
+  optimizer: AdamW
+  lr: 2e-5              # ✅ 降低学习率
+  beta1: 0.9
+  beta2: 0.999
+  eps: 1e-8
+  warmup: 300           # ✅ 增加warmup（10%）
+  grad_clip: 1.0
+
+hydra:
+  run:
+    dir: /root/autodl-tmp/exp_output/sft/${now:%Y.%m.%d}/${now:%H%M%S}
